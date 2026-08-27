@@ -1,0 +1,119 @@
+<!-- aboutme.html -->
+ <!DOCTYPE html>
+ <html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="withdth=device-witdth, initial-scale=1.0">
+    <title>My First Page</title>
+
+    <!-- LINK TO CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header with navigation -->
+    <header>
+        <h1>Clare Kiama</h1>
+        <p>Quality Assurance Analyst | Nairobi Kenya.</p>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#hobbies">Hobbies</a>
+            <a href="#links">Links</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+ <main>   
+
+<!-- About section with photo and bio -->
+<section id="about">
+    <h2>About Me</h2>
+    <div class="about-container">
+        <div class="about-text">
+            <p>Hi there! My name is Clare Kiama. I am a Quality Assurance Analyst and Implementation Specialist based in Nairobi. I am trying to pivot to be a Full Stack Software Engineering.</p>
+            <p>I currently enrolled at Mctaba to gain skills on Software and Ai Engineering to improve my skills since I am in the Fintech Industry.</p>
+            <p>Outside of work I enjoy spending time with family and friends, watching series for entertainment and recently discovered side questing and enjoying it</p>
+        </div>
+        <div class="about-image">
+            <img src="https://via.placeholder.com/800x800/3498db/ffffff?text=Clare" 
+                 alt="Clare Kiama Profile Photo">
+        </div>
+    </div>
+</section>
+
+    <!-- Lessons section with lists-->
+     <section id="Lessons">
+        <h2>Learning Items</h2>
+
+        <h3>Things I want to Learn </h3>
+        <ul>
+            <li>To understand Basic Coding</li>
+            <li>Know how websites are made</li>
+            <li>Understand HTML and its sublets</li>
+            <li>How to make a portfolio using CSS</li>
+            <li>Make a website on my own</li>
+            
+
+        </ul>
+     </section>
+          
+</section>
+
+<!-- Links section -->
+        <section id="links">
+            <h2>Links and Resources</h2>
+            <p>Here are some websites and tools I find useful:</p>
+            <ul>
+                <li><a href="https://academy.mctaba.com" target="_blank">Mctaba Academy</a> — Where I am learning to code</li>
+                <li><a href="https://github.com" target="_blank">GitHub</a> — Where I store my code</li>
+            </ul>
+</section>
+
+<!-- Contact form -->
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <p>Want to collaborate on a project, hire me, or just say hi? Fill out the form below.</p>
+            <form action="/submit" method="POST">
+                <div>
+                    <label for="sender-name">Your Name:</label><br>
+                    <input type="text" id="sender-name" name="sender-name" placeholder="e.g. Jane Doe" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="sender-email">Your Email:</label><br>
+                    <input type="email" id="sender-email" name="sender-email" placeholder="e.g. name@gmail.com" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="reason">Reason for Contact:</label><br>
+                    <select id="reason" name="reason">
+                        <option value="collaboration">Project Collaboration</option>
+                        <option value="job">Job Opportunity</option>
+                        <option value="question">Question about My Work</option>
+                        <option value="other">Just Saying Hello</option>
+                    </select>
+                </div>
+                <br>
+
+                <div>
+                    <label for="contact-message">Your Message:</label><br>
+                    <textarea id="contact-message" name="contact-message" rows="6" cols="40" placeholder="Write your message here..." required></textarea>
+                </div>
+                <br>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+         </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Built by Clare Kiama | Nairobi, Kenya | 2026</p>
+        <p><a href="#top">Back to top</a></p>
+    </footer>
+
+</body>
+ </html>
