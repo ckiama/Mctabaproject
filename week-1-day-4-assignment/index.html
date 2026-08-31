@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clare Kiama - Portfolio</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- CSS FILE -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==========================================
+    HEADER / NAVBAR
+    ========================================== -->
+    <header>
+        <div class="nav-container">
+            <h1>Clare Kiama</h1>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ==========================================
+        ABOUT SECTION - id="about"
+        ========================================== -->
+        <section id="about">
+            <h2>About Me</h2>
+            <div class="about-container">
+                <div class="about-text">
+                    <p>Hi there! My name is Clare Kiama. I am a Quality Assurance Analyst and Implementation Specialist based in Nairobi. I am trying to pivot to be a Full Stack Software Engineering.</p>
+                    <p>I am currently enrolled at Mctaba to gain skills in Software and AI Engineering to improve my skills since I am in the Fintech Industry.</p>
+                    <p>Outside of work I enjoy spending time with family and friends, watching series for entertainment and recently discovered side questing and enjoying it.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/clare-profile.jpg" 
+                         alt="Clare Kiama Profile Photo">
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+        SKILLS SECTION - id="skills"
+        ========================================== -->
+        <section id="skills">
+            <h2>My Skills</h2>
+            
+            <!-- Technical Skills -->
+            <div class="skill-category">
+                <h3>💻 Technical Skills</h3>
+                
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>HTML</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress html" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>CSS</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress css" style="width: 75%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>JavaScript</span>
+                        <span>20%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress javascript" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>Git</span>
+                        <span>40%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress git" style="width: 40%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Soft Skills -->
+            <div class="skill-category">
+                <h3>🤝 Soft Skills</h3>
+                
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>Communication</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress communication" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>Problem Solving</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress problem-solving" style="width: 70%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>Teamwork</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress teamwork" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <div class="skill-label">
+                        <span>Time Management</span>
+                        <span>65%</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress time-management" style="width: 65%;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+        PROJECTS SECTION - id="projects"
+        ========================================== -->
+        <section id="projects">
+            <h2>My Projects</h2>
+            <div class="projects-container">
+                <div class="project-card">
+                    <h3>🔆 PowerFlow Landing Page</h3>
+                    <p>Power your home during BLACKOUTS.</p>
+                    <a href="layout.html" class="project-link">View Project →</a>
+                </div>
+                <div class="project-card">
+                    <h3>📸 Photo Gallery</h3>
+                    <p>Gallery Area.</p>
+                    <a href="gallery.html" class="project-link">View Project →</a>
+                </div>
+                <div class="project-card">
+                    <h3>💼 Business Card</h3>
+                    <p>Clare Kiama.</p>
+                    <a href="business-card.html" class="project-link">View Project →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+        CONTACT SECTION - id="contact"
+        ========================================== -->
+        <section id="contact">
+            <h2>Get in Touch</h2>
+            <p>Want to collaborate on a project, hire me, or just say hi? Fill out the form below.</p>
+            <form action="/submit" method="POST">
+                <div>
+                    <label for="sender-name">Your Name:</label>
+                    <input type="text" id="sender-name" name="sender-name" placeholder="e.g. Jane Doe" required>
+                </div>
+
+                <div>
+                    <label for="sender-email">Your Email:</label>
+                    <input type="email" id="sender-email" name="sender-email" placeholder="e.g. name@gmail.com" required>
+                </div>
+
+                <div>
+                    <label for="reason">Reason for Contact:</label>
+                    <select id="reason" name="reason">
+                        <option value="collaboration">Project Collaboration</option>
+                        <option value="job">Job Opportunity</option>
+                        <option value="question">Question about My Work</option>
+                        <option value="other">Just Saying Hello</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="contact-message">Your Message:</label>
+                    <textarea id="contact-message" name="contact-message" rows="5" placeholder="Write your message here..." required></textarea>
+                </div>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+    FOOTER
+    ========================================== -->
+    <footer>
+        <p>Built by Clare Kiama | Nairobi, Kenya | 2026</p>
+        <p><a href="#top">⬆ Back to top</a></p>
+    </footer>
+
+</body>
+</html>
