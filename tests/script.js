@@ -1,200 +1,84 @@
-// script.js
+// app.js
 
-// --- Select DOM elements ---
-const taskInput = document.getElementById('task-input');
-const addBtn = document.getElementById('add-btn');
-const taskList = document.getElementById('task-list');
-const taskCount = document.getElementById('task-count');
-const clearCompletedBtn = document.getElementById('clear-completed-btn');
-const filterBtns = document.querySelectorAll('.filter-btn');
+// --- Helper: show status messages ---
+function showStatus(message, type) {
+  const statusEl = document.getElementById("status");
+  statusEl.textContent = message;
+  statusEl.className = type; // "loading", "success", or "error"
+}
 
-// --- App state ---
-let tasks = [];
-let currentFilter = 'all';
+// --- Fetch a single user's posts (returns a Promise) ---
+async function fetchUserPosts(userId) {
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/posts?userId=${userId}`
+  );
 
-// --- Render tasks to the screen ---
-function renderTasks() {
-    // Clear the current list
-    taskList.innerHTML = '';
+  if (!response.ok) {
+    throw new Error(`Failed to fetch posts for user ${userId}`);
+  }
 
-    // Decide which tasks to show based on the current filter
-    let filteredTasks = tasks;
+  return response.json();
+}
 
-    if (currentFilter === 'active') {
-        filteredTasks = tasks.filter(function(task) {
-            return !task.completed;
-        });
-    } else if (currentFilter === 'completed') {
-        filteredTasks = tasks.filter(function(task) {
-            return task.completed;
-        });
+// --- Main function: load and display users ---
+async function loadUsers() {
+  const button = document.getElementById("loadBtn");
+  const userList = document.getElementById("user-list");
+
+  // Disable button during loading
+  button.disabled = true;
+  button.textContent = "Loading...";
+  userList.innerHTML = "";
+
+  showStatus("Fetching users from API...", "loading");
+
+  try {
+    // Step 1: Fetch all users
+    const response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+    if (!response.ok) {
+      throw new Error(`HTTP error: ${response.status}`);
     }
 
-    // Create an <li> element for each task
-    filteredTasks.forEach(function(task) {
-        const li = document.createElement('li');
-        li.className = 'task-item';
-        if (task.completed) {
-            li.classList.add('completed');
-        }
+    const users = await response.json();
 
-        // Checkbox
-        const checkbox = document.createElement('input');
-        checkbox.type = 'checkbox';
-        checkbox.checked = task.completed;
-        checkbox.addEventListener('change', function() {
-            toggleTask(task.id);
-        });
+    // Step 2: Fetch posts for the first 5 users in parallel
+    const selectedUsers = users.slice(0, 5);
+    const postResults = await Promise.all(
+      selectedUsers.map((user) => fetchUserPosts(user.id))
+    );
 
-        // Task text
-        const span = document.createElement('span');
-        span.className = 'task-text';
-        span.textContent = task.text;
+    // Step 3: Combine user data with their post counts
+    const usersWithPosts = selectedUsers.map((user, index) => ({
+      ...user,
+      postCount: postResults[index].length,
+    }));
 
-        // Delete button
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'delete-btn';
-        deleteBtn.textContent = '\u00D7';
-        deleteBtn.setAttribute('aria-label', 'Delete task');
-        deleteBtn.addEventListener('click', function() {
-            deleteTask(task.id);
-        });
+    // Step 4: Display results
+    showStatus(
+      `Successfully loaded ${usersWithPosts.length} users with post counts.`,
+      "success"
+    );
 
-        li.appendChild(checkbox);
-        li.appendChild(span);
-        li.appendChild(deleteBtn);
-        taskList.appendChild(li);
-    });
-
-    // Update the item count
-    updateCount();
+    userList.innerHTML = usersWithPosts
+      .map(
+        (user) => `
+        <div class="user-card">
+          <h3>${user.name}</h3>
+          <p><span class="label">Email:</span> ${user.email}</p>
+          <p><span class="label">Company:</span> ${user.company.name}</p>
+          <p><span class="label">City:</span> ${user.address.city}</p>
+          <p><span class="label">Posts:</span> ${user.postCount} published</p>
+        </div>
+      `
+      )
+      .join("");
+  } catch (error) {
+    showStatus(`Error: ${error.message}. Check your connection and try again.`, "error");
+    console.error("Full error:", error);
+  } finally {
+    // Re-enable button whether we succeeded or failed
+    button.disabled = false;
+    button.textContent = "Load Users";
+  }
 }
-
-// --- Add a new task ---
-function addTask() {
-    const text = taskInput.value.trim();
-
-    // Don't add empty tasks
-    if (text === '') {
-        taskInput.focus();
-        return;
-    }
-
-    const task = {
-        id: Date.now(),
-        text: text,
-        completed: false
-    };
-
-    tasks.push(task);
-    taskInput.value = '';
-    taskInput.focus();
-    renderTasks();
-    saveTasks();
-}
-
-// --- Toggle a task's completed state ---
-function toggleTask(id) {
-    tasks = tasks.map(function(task) {
-        if (task.id === id) {
-            return {
-                id: task.id,
-                text: task.text,
-                completed: !task.completed
-            };
-        }
-        return task;
-    });
-
-    renderTasks();
-    saveTasks();
-}
-
-// --- Delete a single task ---
-function deleteTask(id) {
-    tasks = tasks.filter(function(task) {
-        return task.id !== id;
-    });
-
-    renderTasks();
-    saveTasks();
-}
-
-// --- Clear all completed tasks ---
-function clearCompleted() {
-    tasks = tasks.filter(function(task) {
-        return !task.completed;
-    });
-
-    renderTasks();
-    saveTasks();
-}
-
-// --- Set the active filter ---
-function setFilter(filter) {
-    currentFilter = filter;
-
-    // Update which filter button looks active
-    filterBtns.forEach(function(btn) {
-        btn.classList.remove('active');
-        if (btn.getAttribute('data-filter') === filter) {
-            btn.classList.add('active');
-        }
-    });
-
-    renderTasks();
-}
-
-// --- Update the "X items left" counter ---
-function updateCount() {
-    const activeCount = tasks.filter(function(task) {
-        return !task.completed;
-    }).length;
-
-    if (activeCount === 1) {
-        taskCount.textContent = '1 item left';
-    } else {
-        taskCount.textContent = activeCount + ' items left';
-    }
-}
-
-// --- Save tasks to localStorage ---
-function saveTasks() {
-    localStorage.setItem('todo-tasks', JSON.stringify(tasks));
-}
-
-// --- Load tasks from localStorage ---
-function loadTasks() {
-    const stored = localStorage.getItem('todo-tasks');
-
-    if (stored !== null) {
-        tasks = JSON.parse(stored);
-    }
-
-    renderTasks();
-}
-
-// --- Event listeners ---
-
-// Add task: click button or press Enter
-addBtn.addEventListener('click', addTask);
-
-taskInput.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter') {
-        addTask();
-    }
-});
-
-// Filter buttons
-filterBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
-        const filter = btn.getAttribute('data-filter');
-        setFilter(filter);
-    });
-});
-
-// Clear completed button
-clearCompletedBtn.addEventListener('click', clearCompleted);
-
-// --- Load saved tasks when the page opens ---
-loadTasks();

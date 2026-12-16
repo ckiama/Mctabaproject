@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model PaymentLink {
+  id           String    @id @default(cuid())
+  slug         String    @unique
+  amount       Float
+  description  String
+  merchantName String?
+  userId       String    @default("default-merchant")
+  active       Boolean   @default(true)
+  payments     Payment[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Payment {
+  id                 String       @id @default(cuid())
+  checkoutRequestId  String       @unique
+  merchantRequestId  String?
+  phoneNumber        String
+  payerEmail         String?
+  payerName          String?
+  amount             Float
+  accountReference   String?
+  transactionDesc    String?
+  status             String       @default("pending") // pending, completed, failed, cancelled
+  resultCode         Int?
+  resultDesc         String?
+  failureReason      String?
+  mpesaReceiptNumber String?
+  transactionDate    String?
+  paidAt             DateTime?
+  paymentLink        PaymentLink? @relation(fields: [paymentLinkId], references: [id])
+  paymentLinkId      String?
+  createdAt          DateTime     @default(now())
+  updatedAt          DateTime     @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String
+  title     String
+  message   String
+  data      String?
+  read      Boolean  @default(false)
+  userId    String   @default("default-merchant")
+  createdAt DateTime @default(now())
+}

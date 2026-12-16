@@ -1,0 +1,34 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String
+  password      String?        @default("password123")
+  notifications Notification[]
+  preferences   String?        @default("{\"sound\":true,\"payment\":true,\"message\":true,\"system\":true}")
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  type      String   // payment_received, payment_failed, new_message, system
+  title     String
+  message   String
+  data      String?  // JSON stringified extra data (SQLite compatible)
+  read      Boolean  @default(false)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@index([userId, read])
+  @@index([userId, createdAt])
+}

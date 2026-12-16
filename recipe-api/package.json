@@ -1,0 +1,24 @@
+{
+  "name": "recipe-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "postinstall": "prisma skills sync || exit 0",
+    "contract:emit": "prisma contract emit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@prisma/cli-engine": "^0.6.2",
+    "@prisma/client": "^6.19.3",
+    "@types/node": "^26.6.4",
+    "prisma": "^6.19.3"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.5"
+  }
+}

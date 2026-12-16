@@ -1,0 +1,10 @@
+{
+  "buildCommand": "npm run prisma:generate",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
+  ]
+}
+

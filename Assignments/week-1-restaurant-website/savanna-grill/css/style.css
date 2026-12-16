@@ -1,0 +1,771 @@
+/* ============================================
+   1. RESET & BASE
+   ============================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: #2b2b2b;
+    line-height: 1.6;
+    background-color: #fdfaf5;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    color: #1a1a1a;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+/* ============================================
+   2. COLOUR PALETTE (CSS Variables)
+   ============================================ */
+
+:root {
+     --color-primary: #2d6a4f;      /* deep forest green */
+    --color-dark: #1b2a20;         /* dark green-black (for navbar/footer) */
+    --color-cream: #f7faf6;        /* off-white with green tint */
+    --color-sand: #e6efe8;         /* pale sage (for alt sections) */
+    --color-text: #22322a;         /* dark green-grey body text */
+    --color-muted: #5a6b61;        /* muted green-grey */
+}
+/* ============================================
+   3. NAVBAR
+   ============================================ */
+
+.navbar {
+    background-color: var(--color-dark);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--color-cream);
+    letter-spacing: 0.5px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--color-cream);
+    font-weight: 500;
+    padding: 0.4rem 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #a7d9b8;
+}
+
+.nav-links a.active {
+    border-bottom-color: var(--color-primary);
+    color: #a7d9b8;
+}
+/* ============================================
+   4. HERO
+   ============================================ */
+
+.hero {
+    height: 90vh;
+    min-height: 500px;
+    background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+                      url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+.hero-content {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    color: white;
+    margin-bottom: 1rem;
+    letter-spacing: 1px;
+}
+
+.hero-tagline {
+    font-size: clamp(1rem, 2vw, 1.4rem);
+    margin-bottom: 2rem;
+    font-weight: 300;
+    opacity: 0.95;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+/* ============================================
+   5. BUTTONS
+   ============================================ */
+
+.btn {
+    display: inline-block;
+    padding: 0.9rem 2.2rem;
+    border-radius: 4px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: transform 0.25s ease, background-color 0.25s ease;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1b4332;
+    transform: translateY(-3px);
+}
+/* ============================================
+   6. SECTIONS & FEATURED DISHES
+   ============================================ */
+
+.section-title {
+    text-align: center;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin-bottom: 3rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 70px;
+    height: 3px;
+    background-color: var(--color-primary);
+}
+
+.featured {
+    padding: 5rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.featured-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.dish-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dish-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+}
+
+.dish-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.dish-card h3 {
+    font-size: 1.4rem;
+    margin: 1.2rem 1.5rem 0.5rem;
+}
+
+.dish-card p {
+    margin: 0 1.5rem 1.5rem;
+    color: var(--color-muted);
+    font-size: 0.95rem;
+}
+/* ============================================
+   7. WHY US
+   ============================================ */
+
+.why-us {
+    padding: 5rem 2rem;
+    background-color: var(--color-sand);
+}
+
+.why-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.why-card {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    background: white;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.why-card:hover {
+    transform: scale(1.03);
+}
+
+.why-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+/* ============================================
+   8. SPECIAL OFFERS BANNER
+   ============================================ */
+
+.offers-banner {
+    background-color: var(--color-primary);
+    color: white;
+    padding: 0.8rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.offers-banner p {
+    display: inline-block;
+    animation: scrollLeft 20s linear infinite;
+    font-size: 0.95rem;
+    padding-left: 100%;
+}
+
+@keyframes scrollLeft {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+}
+/* ============================================
+   9. FOOTER
+   ============================================ */
+
+.footer {
+    background-color: var(--color-dark);
+    color: #cfcfcf;
+    padding: 4rem 2rem 1.5rem;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.footer-col p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+.social-links {
+    list-style: none;
+}
+
+.social-links li {
+    margin-bottom: 0.5rem;
+}
+
+.social-links a {
+    color: #cfcfcf;
+    transition: color 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--color-primary);
+}
+
+.copyright {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333;
+    font-size: 0.85rem;
+    color: #888;
+}
+/* ============================================
+   10. RESPONSIVE — TABLET (768px – 1024px)
+   ============================================ */
+
+@media (max-width: 1024px) {
+    .featured-grid,
+    .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ============================================
+   11. RESPONSIVE — MOBILE (below 768px)
+   ============================================ */
+
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .nav-links {
+        gap: 1.2rem;
+        font-size: 0.9rem;
+    }
+
+    .featured-grid,
+    .why-grid,
+    .footer-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        height: 80vh;
+    }
+
+    .featured,
+    .why-us {
+        padding: 3rem 1.2rem;
+    }
+}
+
+/* ============================================
+   10. PAGE HEADER (used on menu/about/contact)
+   ============================================ */
+.page-header {
+    background-color: var(--color-dark);
+    color: var(--color-cream);
+    text-align: center;
+    padding: 5rem 2rem 4rem;
+}
+
+.page-header h1 {
+    color: var(--color-cream);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin-bottom: 0.8rem;
+}
+
+.page-header p {
+    color: #cfcfcf;
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1rem;
+}
+
+/* ============================================
+   11. MENU PAGE
+   ============================================ */
+.menu-category {
+    padding: 4rem 2rem;
+    background-color: var(--color-cream);
+}
+
+.menu-category-alt {
+    background-color: var(--color-sand);
+}
+
+.menu-inner {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.menu-heading {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 2rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 2px solid var(--color-primary);
+    display: inline-block;
+}
+
+.menu-note {
+    font-size: 0.85rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    color: var(--color-muted);
+    font-style: italic;
+    margin-left: 0.5rem;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    padding: 1.4rem 0;
+    border-bottom: 1px dashed #d8cfc0;
+    transition: padding-left 0.3s ease;
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item:hover {
+    padding-left: 0.8rem;
+}
+
+.menu-item-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.menu-item-info p {
+    color: var(--color-muted);
+    font-size: 0.92rem;
+}
+
+.menu-price {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-primary);
+    white-space: nowrap;
+}
+
+/* ============================================
+   12. ABOUT PAGE — STORY
+   ============================================ */
+.story {
+    padding: 5rem 2rem;
+    background-color: var(--color-cream);
+}
+
+.story-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.story-text h2 {
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    margin-bottom: 1.5rem;
+}
+
+.story-text p {
+    margin-bottom: 1.2rem;
+    color: var(--color-text);
+}
+
+.story-image img {
+    width: 100%;
+    height: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* ============================================
+   13. VALUES
+   ============================================ */
+.values {
+    padding: 5rem 2rem;
+    background-color: var(--color-sand);
+}
+
+.values-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.value-card {
+    background: white;
+    padding: 2.5rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.value-card:hover {
+    transform: scale(1.03);
+}
+
+/* ============================================
+   14. TEAM
+   ============================================ */
+.team {
+    padding: 5rem 2rem;
+    background-color: var(--color-cream);
+}
+
+.team-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.team-card {
+    text-align: center;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+}
+
+.team-card:hover {
+    transform: translateY(-6px);
+}
+
+.team-card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+}
+
+.team-card h3 {
+    margin: 1.2rem 1rem 0.3rem;
+    font-size: 1.2rem;
+}
+
+.team-role {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* ============================================
+   15. GALLERY (Stretch Goal)
+   ============================================ */
+.gallery {
+    padding: 5rem 2rem;
+    background-color: var(--color-sand);
+}
+
+.gallery-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+.gallery-item {
+    overflow: hidden;
+    border-radius: 6px;
+    position: relative;
+    aspect-ratio: 1 / 1;
+    cursor: pointer;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.5s ease;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+    filter: brightness(1.1);
+}
+
+/* ============================================
+   16. CONTACT PAGE
+   ============================================ */
+.contact {
+    padding: 5rem 2rem;
+    background-color: var(--color-cream);
+}
+
+.contact-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+}
+
+.contact-info h2,
+.contact-form-wrap h2 {
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+.contact-block {
+    margin-bottom: 1.8rem;
+}
+
+.contact-block h3 {
+    font-size: 1.05rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-primary);
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+}
+
+.contact-block p {
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+.hours-list {
+    list-style: none;
+}
+
+.hours-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #d8cfc0;
+    font-size: 0.95rem;
+}
+
+/* ============================================
+   17. CONTACT FORM
+   ============================================ */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.contact-form label {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--color-text);
+}
+
+.contact-form input,
+.contact-form textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(184, 67, 31, 0.15);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+.contact-form .btn {
+    align-self: flex-start;
+    margin-top: 0.5rem;
+    border: none;
+    font-size: 1rem;
+}
+
+/* ============================================
+   18. MAP
+   ============================================ */
+.map-section {
+    line-height: 0;
+}
+
+.map-section iframe {
+    display: block;
+    width: 100%;
+    filter: grayscale(20%);
+}
+
+/* ============================================
+   19. RESPONSIVE ADDITIONS
+   ============================================ */
+@media (max-width: 1024px) {
+    .values-grid,
+    .team-grid,
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .story-inner,
+    .contact-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .story-image {
+        order: -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .values-grid,
+    .team-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-item {
+        flex-direction: column;
+        gap: 0.4rem;
+    }
+
+    .menu-price {
+        align-self: flex-start;
+    }
+
+    .page-header {
+        padding: 3rem 1.2rem 2.5rem;
+    }
+
+    .story,
+    .values,
+    .team,
+    .gallery,
+    .contact {
+        padding: 3rem 1.2rem;
+    }
+}

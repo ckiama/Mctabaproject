@@ -1,0 +1,114 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Async JS Demo - User Directory</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f5f5f5;
+      color: #333;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      color: #666;
+      margin-bottom: 1.5rem;
+    }
+
+    #status {
+      padding: 0.75rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    #status.loading {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    #status.success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    #status.error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .user-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .user-card {
+      background: white;
+      border-radius: 8px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .user-card h3 {
+      margin-bottom: 0.5rem;
+      color: #2c3e50;
+    }
+
+    .user-card p {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 0.25rem;
+    }
+
+    .user-card .label {
+      font-weight: 600;
+      color: #333;
+    }
+
+    button {
+      padding: 0.6rem 1.2rem;
+      background-color: #2c3e50;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    button:hover {
+      background-color: #1a252f;
+    }
+
+    button:disabled {
+      background-color: #95a5a6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <h1>User Directory</h1>
+  <p class="subtitle">Fetching data asynchronously from JSONPlaceholder API</p>
+
+  <button id="loadBtn" onclick="loadUsers()">Load Users</button>
+
+  <div id="status"></div>
+  <div id="user-list" class="user-grid"></div>
+
+  <script src="async.js"></script>
+</body>
+</html>
