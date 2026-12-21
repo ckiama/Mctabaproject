@@ -28,6 +28,50 @@ body {
   line-height: 1.5;
 }
 
+body.theme-blue {
+  --bg: #07142b;
+  --surface: rgba(13, 31, 66, 0.92);
+  --surface-2: rgba(21, 47, 94, 0.94);
+  --border: rgba(96, 165, 250, 0.25);
+  --text: #eff6ff;
+  --muted: #93c5fd;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --amber: #38bdf8;
+  background: radial-gradient(circle at top, #173a7a 0%, #07142b 65%);
+}
+
+body.theme-black {
+  --bg: #050505;
+  --surface: #111111;
+  --surface-2: #1c1c1c;
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #f5f5f5;
+  --muted: #a3a3a3;
+  --primary: #3f3f46;
+  --primary-hover: #52525b;
+  --amber: #e5e5e5;
+  background: #050505;
+}
+
+body.theme-white {
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #eef2f9;
+  --border: rgba(15, 23, 42, 0.12);
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --amber: #d97706;
+  background: #f4f6fb;
+}
+
+body.theme-white .hero h1,
+body.theme-white .hero p {
+  text-shadow: none;
+}
+
 .app-shell {
   max-width: 960px;
   margin: 0 auto;

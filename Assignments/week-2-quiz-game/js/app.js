@@ -57,6 +57,28 @@ const reviewList = document.getElementById("review-list");
 const highscoresModal = document.getElementById("highscores-modal");
 const globalLeaderboardList = document.getElementById("global-leaderboard-list");
 const soundToggleBtn = document.getElementById("sound-toggle");
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+const THEMES = [
+  { id: "lion", label: "🦁 Theme: Lion" },
+  { id: "blue", label: "🔵 Theme: Blue" },
+  { id: "black", label: "⚫ Theme: Black" },
+  { id: "white", label: "⚪ Theme: White" },
+];
+let currentThemeIndex = 0;
+
+function applyTheme(themeId) {
+  document.body.classList.remove("theme-blue", "theme-black", "theme-white");
+  if (themeId !== "lion") {
+    document.body.classList.add(`theme-${themeId}`);
+  }
+  const idx = THEMES.findIndex((t) => t.id === themeId);
+  currentThemeIndex = idx >= 0 ? idx : 0;
+  themeToggleBtn.textContent = THEMES[currentThemeIndex].label;
+  localStorage.setItem("quizmaster_theme", THEMES[currentThemeIndex].id);
+}
+
+applyTheme(localStorage.getItem("quizmaster_theme") || "lion");
 
 // ==========================================
 // Web Audio API Sound Effects
@@ -483,6 +505,11 @@ document.querySelectorAll(".category-card .start-btn").forEach((btn) => {
 document.getElementById("brand-home").addEventListener("click", () => {
   clearInterval(state.timerId);
   showScreen("home");
+});
+
+themeToggleBtn.addEventListener("click", () => {
+  const next = THEMES[(currentThemeIndex + 1) % THEMES.length];
+  applyTheme(next.id);
 });
 
 soundToggleBtn.addEventListener("click", () => {
