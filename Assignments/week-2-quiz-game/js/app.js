@@ -290,6 +290,7 @@ function showResults() {
 
   showScreen("results");
   playFanfare();
+  if (state.score === total) launchEmojiCelebration();
   if (percent >= 80) launchConfetti();
 }
 
@@ -378,6 +379,27 @@ function showReview() {
     reviewList.appendChild(div);
   });
   showScreen("review");
+}
+
+function launchEmojiCelebration() {
+  const container = document.createElement("div");
+  container.className = "emoji-celebration";
+  document.body.appendChild(container);
+
+  const emojis = ["🎊", "🎉"];
+  for (let i = 0; i < 28; i++) {
+    const span = document.createElement("span");
+    span.className = "floating-emoji";
+    span.textContent = emojis[i % emojis.length];
+    span.style.left = `${Math.random() * 94 + 2}%`;
+    span.style.animationDelay = `${Math.random() * 0.8}s`;
+    span.style.fontSize = `${Math.random() * 1.4 + 1.8}rem`;
+    container.appendChild(span);
+  }
+
+  setTimeout(() => {
+    container.remove();
+  }, 3000);
 }
 
 // ==========================================
