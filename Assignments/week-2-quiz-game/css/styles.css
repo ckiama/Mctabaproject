@@ -1,15 +1,15 @@
 :root {
-  --bg: #0b1020;
-  --surface: #141b33;
-  --surface-2: #1c2544;
-  --border: rgba(255, 255, 255, 0.1);
-  --text: #f3f6ff;
-  --muted: #9aa6c9;
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --green: #22c55e;
-  --red: #ef4444;
-  --amber: #f59e0b;
+  --bg: #0b0d0c;
+  --surface: rgba(18, 22, 19, 0.9);
+  --surface-2: rgba(28, 35, 30, 0.92);
+  --border: rgba(230, 211, 167, 0.22);
+  --text: #f7f1e1;
+  --muted: #c2b699;
+  --primary: #b91c1c;
+  --primary-hover: #991b1b;
+  --green: #16a34a;
+  --red: #dc2626;
+  --amber: #e6d3a7;
   --radius: 16px;
 }
 
@@ -21,7 +21,10 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background: radial-gradient(circle at top, #1b254b 0%, var(--bg) 60%);
+  background:
+    linear-gradient(180deg, rgba(11, 13, 12, 0.82) 0%, rgba(11, 13, 12, 0.92) 100%),
+    url("../images/lion-theme.jpg") center / cover fixed no-repeat;
+  background-color: var(--bg);
   color: var(--text);
   min-height: 100vh;
   line-height: 1.5;
@@ -177,7 +180,7 @@ body {
 
 .category-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(99, 102, 241, 0.6);
+  border-color: rgba(230, 211, 167, 0.65);
 }
 
 .cat-emoji {
@@ -230,7 +233,7 @@ body {
 .progress-fill {
   height: 100%;
   width: 0%;
-  background: linear-gradient(90deg, var(--primary), #38bdf8);
+  background: linear-gradient(90deg, var(--red), var(--amber), var(--green));
   transition: width 0.3s ease;
 }
 
@@ -293,8 +296,8 @@ body {
 }
 
 .answer-btn:hover:not(:disabled) {
-  border-color: var(--primary);
-  background: rgba(99, 102, 241, 0.18);
+  border-color: var(--amber);
+  background: rgba(185, 28, 28, 0.25);
 }
 
 .answer-btn:disabled {
