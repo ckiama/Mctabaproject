@@ -116,10 +116,34 @@ function showScreen(name) {
 // ==========================================
 // Quiz Flow
 // ==========================================
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function shuffleQuestionAnswers(q) {
+  const indexed = q.answers.map((text, idx) => ({
+    text,
+    isCorrect: idx === q.correct,
+  }));
+  const shuffled = shuffleArray(indexed);
+  return {
+    ...q,
+    answers: shuffled.map((item) => item.text),
+    correct: shuffled.findIndex((item) => item.isCorrect),
+  };
+}
+
 function startQuiz(category) {
   clearInterval(state.timerId);
   state.category = category;
-  state.questions = QUESTIONS.filter((q) => q.category === category);
+  state.questions = shuffleArray(
+    QUESTIONS.filter((q) => q.category === category).map(shuffleQuestionAnswers)
+  );
   state.currentIndex = 0;
   state.score = 0;
   state.correctCount = 0;
