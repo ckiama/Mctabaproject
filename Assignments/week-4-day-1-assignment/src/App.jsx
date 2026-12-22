@@ -91,7 +91,7 @@ function App() {
       <main className="container">
         {/* Task 1: Five Components */}
         <section id="task-1" className="section">
-          <h2>Task 1: Reusable Components &amp; Props</h2>
+          <h2>Reusable Components &amp; Props</h2>
           <div className="task1-grid">
             <ProfileCard
               name="Amina Wanjiku"
@@ -126,7 +126,7 @@ function App() {
 
         {/* Task 2: ProductCard */}
         <section id="task-2" className="section">
-          <h2>Task 2: Product Cards (Conditional Rendering)</h2>
+          <h2>Product Cards</h2>
           <div className="product-grid">
             {products.map((product) => (
               <ProductCard key={product.name} {...product} />
@@ -141,8 +141,7 @@ function App() {
 
         {/* Bonus: Interactive StarRating */}
         <section id="bonus" className="section demo-card">
-          <h2>Bonus: Interactive StarRating (Hover &amp; Click)</h2>
-          <p>Hover to preview, click to set your rating:</p>
+          <h2>Rate Your Experience</h2>
           <StarRating initialRating={3} interactive={true} />
         </section>
       </main>
