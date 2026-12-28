@@ -5,7 +5,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 
 // Replace with your free OMDB API key from https://www.omdbapi.com/apikey.aspx
-const API_KEY = "YOUR_OMDB_API_KEY";
+const API_KEY = "6059315e";
 const RECENT_KEY = "moviefinder_recent_v1";
 
 // Sort so latest episodes appear first, then other shows/movies by newest year

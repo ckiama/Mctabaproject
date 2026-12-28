@@ -4,7 +4,7 @@ import MovieDetail from "../components/MovieDetail";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 
-const API_KEY = "YOUR_OMDB_API_KEY";
+const API_KEY = "6059315e";
 
 function DetailPage({ favourites, onToggleFavourite, results }) {
   const { imdbID } = useParams();
